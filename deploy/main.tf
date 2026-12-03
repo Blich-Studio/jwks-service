@@ -33,7 +33,9 @@ module "jwks_service" {
   cpu_limit    = "1"
   memory_limit = "512Mi"
 
-  min_instances = 0
+  # One instance stays up so a sign-in never waits for a cold start. A cold start
+  # takes just over 5 seconds, which is longer than the API gateway waits for a token.
+  min_instances = 1
   max_instances = 3
 
   cpu_idle          = true
